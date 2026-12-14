@@ -19,13 +19,7 @@ pub fn cmp() -> Component<Config<Msg>, Msg> {
         }],
         devices: vec![Box::new(ads8688::Device {
             request_period: Duration::from_millis(500),
-            fn_output: |buffer| {
-                if buffer.x == 0 {
-                    return vec![];
-                }
-
-                vec![]
-            },
+            fn_output: |_buffer| vec![],
         })],
         fn_diag: |diag| Msg::Diag(diag.clone()),
         fn_diag_period: Duration::from_millis(1_000),

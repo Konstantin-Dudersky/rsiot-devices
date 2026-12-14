@@ -116,7 +116,7 @@ fn fn_init_requests(buffer: &Buffer) -> Vec<FieldbusRequest> {
     requests
 }
 
-fn fn_buffer_to_request(buffer: &Buffer) -> anyhow::Result<Vec<FieldbusRequest>> {
+fn fn_buffer_to_request(buffer: &mut Buffer) -> anyhow::Result<Vec<FieldbusRequest>> {
     let mut requests = vec![];
 
     if buffer.write_data.need_write {

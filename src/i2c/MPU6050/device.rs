@@ -348,7 +348,7 @@ fn periodic_requests(
     vec![req]
 }
 
-fn fn_buffer_to_request(buffer: &Buffer) -> anyhow::Result<Vec<FieldbusRequest>> {
+fn fn_buffer_to_request(buffer: &mut Buffer) -> anyhow::Result<Vec<FieldbusRequest>> {
     let mut requests = vec![];
 
     // Записываем калибровочные коэффициенты, если они изменились

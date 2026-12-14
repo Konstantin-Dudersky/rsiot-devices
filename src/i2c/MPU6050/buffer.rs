@@ -1,8 +1,6 @@
 use rsiot::components_config::i2c_master::I2cAddress;
 
-use super::{
-    outline_detection::OutlineDetectionData, AccelFullScale, BufferBound, GyroFullScale, OutputData,
-};
+use super::{AccelFullScale, BufferBound, GyroFullScale, OutputData};
 
 /// Буфер данных
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -18,11 +16,10 @@ pub struct Buffer {
 
     /// Данные для процесса калибровки
     pub calibration_process: CalibrationProcess,
-
-    pub outline_detection: OutlineDetectionData,
 }
 impl BufferBound for Buffer {}
 impl Buffer {
+    /// Данные датчика MPU6050
     pub fn output_data(&self) -> OutputData {
         OutputData {
             accel_x: self.read_data.accel_x,

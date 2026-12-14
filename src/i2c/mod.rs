@@ -2,8 +2,13 @@
 
 #![allow(non_snake_case)]
 
+pub mod ADS1115;
 pub mod DS3231;
+pub mod MCF8329A;
+pub mod MCP23017;
+pub mod MLX90614;
 pub mod MPU6050;
+pub mod TMP75;
 pub mod _template;
 pub mod aht10;
 pub mod as5600;

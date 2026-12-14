@@ -19,6 +19,7 @@ use super::{request_kind::RequestKind, Buffer};
 /// Тестовое устройство
 #[derive(Clone, Debug)]
 pub struct Device<TMsg> {
+    /// Период опроса
     pub request_period: Duration,
 
     /// Преобразование данных из буфера в исходящие сообщения
@@ -62,7 +63,7 @@ where
             }],
             fn_msgs_to_buffer: |_msg, _buffer| (),
             buffer_to_request_period: Duration::from_millis(100),
-            fn_buffer_to_request: |_buffer: &Buffer| Ok(vec![]),
+            fn_buffer_to_request: |_buffer: &mut Buffer| Ok(vec![]),
             fn_response_to_buffer: |response: FieldbusResponse, _buffer: &mut Buffer| {
                 info!("Response: {:?}", response);
 

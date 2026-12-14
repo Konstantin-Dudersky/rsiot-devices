@@ -1,3 +1,5 @@
+//! Магнитный датчик уголового положения AS5600
+
 mod buffer;
 mod device;
 mod output_data;

@@ -12,7 +12,7 @@
 
 mod buffer;
 mod device;
-mod outline_detection;
+// mod outline_detection;
 mod output_data;
 mod physics;
 mod registers;

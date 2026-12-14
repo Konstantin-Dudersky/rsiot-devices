@@ -14,6 +14,8 @@ use rsiot::{
 use tokio::sync::mpsc;
 use tracing::{trace, warn};
 
+use crate::i2c::_template::DEVICE_NAME;
+
 use super::{
     buffer::{Config, WriteData},
     {request_kind::RequestKind, Buffer},
@@ -119,7 +121,7 @@ fn fn_init_requests(buffer: &Buffer) -> Vec<FieldbusRequest> {
     requests
 }
 
-fn fn_buffer_to_request(_buffer: &Buffer) -> anyhow::Result<Vec<FieldbusRequest>> {
+fn fn_buffer_to_request(_buffer: &mut Buffer) -> anyhow::Result<Vec<FieldbusRequest>> {
     let mut _requests = vec![];
 
     Ok(_requests)
@@ -136,7 +138,7 @@ fn fn_response_to_buffer(
     let _payload = match response.payload {
         Ok(payload) => payload,
         Err(err) => {
-            warn!("Error reading MPU-6050: {}", err);
+            warn!("Error reading {}: {}", DEVICE_NAME, err);
             return ResponseResult::error(err);
         }
     };

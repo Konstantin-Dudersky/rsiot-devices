@@ -4,29 +4,30 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-anyhow = "1.0.102"
-async-trait = "0.1.89"
-bitvec = "1.0.1"
+anyhow = "1.0.105"
+async-trait = "0.1.92"
+bitvec = "1.1.1"
 pretty_assertions = { version = "1.4.1" }
 rsiot = { version = "*", path = "/mnt/data/projects/rsiot/", features = [
     "executor",
 ] }
-serde = { version = "1.0.228", features = ["derive"] }
+serde = { version = "1.0.229", features = [ "derive" ] }
 strum = { version = "0.28.0", features = ["derive"] }
+thiserror = "2.0.21"
 tracing = "0.1.44"
-time = { version = "0.3.47", optional = true }
-tokio = "1.52.3"
-
+time = { version = "0.3.55", optional = true }
+tokio = "1.54.1"
+canopen-std-types = { path = "../canopen-std/canopen-std-types"}
 
 [dev-dependencies]
-tokio = { version = "1.52.3", features = ["rt-multi-thread"] }
+tokio = { version = "1.54.1", features = [ "rt-multi-thread" ] }
 rsiot = { version = "*", path = "/mnt/data/projects/rsiot/", features = [
     "log_console",
     "cmp_linux_i2c_master",
     "cmp_linux_spi_master",
     "cmp_tsdb",
 ] }
-time = "0.3.47"
+time = "0.3.55"
 
 [features]
 default = []

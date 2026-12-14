@@ -174,6 +174,7 @@ impl Operations {
         }
     }
 
+    #[allow(dead_code)]
     pub fn read_temperature() -> Operation {
         Operation::WriteRead {
             write_data: vec![Register::TempOutH as u8],
